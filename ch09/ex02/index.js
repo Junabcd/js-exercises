@@ -1,6 +1,6 @@
 export class C{
-    n = 0;
-    get x(){
-        return this.n++;
+    n = 0; //nを定義
+    get x(){ //ゲッターとして定義する。
+        return this.n++; //nを返してインクリメントする。
     }
 }
