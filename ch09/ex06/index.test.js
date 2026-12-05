@@ -48,3 +48,24 @@ test("entriesに型があっているものを複数渡す", () => {
     expect(map.get("a")).toBe(1);
     expect(map.get("b")).toBe(2);
 });
+
+// 以下AI指摘で追加
+test("setのつなげ書き", () => {
+    const map = new TypedMap("string","number");
+    expect(() => map.set("a", 1).set(1, 1).toThrow(TypeError));
+});
+
+test("forEachの3つ目の引数", () => {
+    const map = new TypedMap("string","number",[["a",1],["b",2]]);
+    let received;
+    map.forEach((value, key, a) => {
+        received = a;
+    });
+    expect(received).toBe(map);
+});
+
+test("[Symbol.iterator]の確認", () => {
+    const map = new TypedMap("string","number",[["a",1],["b",2]]);
+    const arr = [...map]
+    expect(arr).toEqual([["a", 1], ["b", 2]]);
+});

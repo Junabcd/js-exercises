@@ -1,4 +1,4 @@
-import { InstrumentedLinkedList } from "./index.js";
+import { InstrumentedLinkedList } from "./index_fixed.js"; //修正したファイルでテストが通るか確認。
 
 describe("InstrumentedLinkedList", () => {
   it("#push", () => {
@@ -10,5 +10,6 @@ describe("InstrumentedLinkedList", () => {
     const list = new InstrumentedLinkedList();
     list.pushAll("A", "B");
     expect(list.pushCount).toBe(2);
+    expect(list.toString()).toBe("[A, B]"); //toStringが合成で正しく書けているかのテストを追加。
   });
 });

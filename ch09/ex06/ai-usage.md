@@ -88,3 +88,17 @@
   - テストの `map.set(["a"])` / `map.set(["a","b"])` を `map.set("a")` / `map.set("a","b")` に直した。
   - テストの `expect(map).toEqual(["a",1])` を `expect(map.get("a")).toBe(1)` に書き換えた。
   - あわせて、`keyType` / `valueType` を外から代入しても型チェックが変わらないことと、`map.map.set(...)` が `TypeError` になることを確かめるテスト、entries に正しい型のペアを複数渡すテストを追加した。AI が `npx vitest run ch09/ex06` を実行し、テスト 9 件がすべて通ることを確認した。
+
+## 2026-12-05: `forEach` と `[Symbol.iterator]` のテストの書き方について質問
+
+- **利用 AI**: Claude Code (Claude Opus 5.5)
+- **プロンプト** (順に入力したもの):
+  1. forEach の 3 つ目の引数の確認ってどういう風に書けばいいの？
+  2. [Symbol.iterator]: [...map]これってどういう使い方になるの？
+  3. 全部確かめられたので、追加の質問と回答だけ追記して
+- **AI の回答概要**:
+  - `forEach` の 3 つ目の引数は、コールバックの外に `let` で変数を用意し、コールバックの中で 3 つ目の引数を代入しておき、`forEach` のあとで `toBe(map)` で比べる。課題とは別に、普通の配列の `forEach` で同じことを確かめる例を示された。
+  - 注意点: 空の Map だとコールバックが呼ばれないのでデータを 1 件以上入れておく。`#map` は `toEqual` から見えないので `toBe` を使う。あとから代入するので `const` ではなく `let` にする。値とキーも同じ方法で確かめられる。
+  - `[...map]` はスプレッド構文で、内部で `[Symbol.iterator]()` を呼んでイテレータから 1 件ずつ取り出し、新しい配列に並べる。`TypedMap` では `[キー, 値]` のペアが入れた順番に並ぶ。普通の配列になるので `expect([...map]).toEqual([["a", 1], ["b", 2]])` で中身を比べられる。
+  - `[Symbol.iterator]()` があると、`for...of`、`Array.from(map)`、`new Map(map)` (中の `#map` ではなくコピーを作る)、分割代入 `const [first] = map` でも `TypedMap` が使えるようになる。
+- **備考**: テストは AI の説明をもとに自分で書き、すべて確かめた。
