@@ -38,10 +38,10 @@ export class LinkedList {
  */
 export class InstrumentedLinkedList{
     #pushCount = 0;
-    #linkedList;
+    #linkedList; //プライベートフィールド
 
     constructor(){
-        this.#linkedList = new LinkedList();
+        this.#linkedList = new LinkedList(); //LinkedListのインスタンスを生成
     }
 
     /**
@@ -52,16 +52,16 @@ export class InstrumentedLinkedList{
     }
 
     push(item) {
-        this.#linkedList.push(item);
-        this.#pushCount++;
+        this.#linkedList.push(item); //生成したインスタンスのpushを呼ぶ。
+        this.#pushCount++; //親のメソッドが勝手に呼ばれない。
     }
 
     pushAll(...items) {
-        this.#linkedList.pushAll(...items);
-        this.#pushCount += items.length;
+        this.#linkedList.pushAll(...items); //生成したインスタンスのpushAllを呼ぶ。
+        this.#pushCount += items.length; //親のメソッドが勝手に呼ばれない。
     }
 
-    toString(){
+    toString(){ //合成なので、InstrumentedLinkedListにもtoString()を書く。
         return this.#linkedList.toString();
     }
 }
