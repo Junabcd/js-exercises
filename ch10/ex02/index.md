@@ -66,3 +66,8 @@ System.register(['dependency'], function (_export, _context) {
   /*optional meta for dependency*/ {assert: {type: 'javascript'}},
 ]);
 ```
+
+## 参考文献
+- [JavaScriptのモジュールについてまとめてく: 歴史編](https://zenn.dev/ebi_yu/scraps/db4c7d1f3e883a)
+- [JavaScriptモジュールシステムのこれまでとこれから](https://qiita.com/riku_takeuchi/items/4fd0bca8a99ac14aed45)
+- [JavaScript モジュール](https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Modules)
