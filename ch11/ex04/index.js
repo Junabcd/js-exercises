@@ -13,6 +13,16 @@ const resultA = Array(N * M).fill(0.0);
 function arrayMultiply() {
   resultA.fill(0.0);
   // 問題: ここで resultA に lhsA と rhsA の乗算結果を格納してね
+  for(let row = 0; row < lhsA.length; row++){
+    for(let col = 0; col < rhsA[0].length; col++) {
+      let sum = 0;
+      for(let k = 0; k < rhsA.length; k++){
+        sum += lhsA[row][k] * rhsA[k][col];
+      }
+      resultA[row] = sum;
+    }
+  }
+  return resultA;
 }
 
 // 型付き配列版 (Float64Array 以外の型も試してみると良い)
@@ -23,6 +33,16 @@ const resultB = new Float64Array(N * M).fill(0.0);
 function typedArrayMultiply() {
   resultB.fill(0.0);
   // 問題: ここで resultB に lhsB と rhsB の乗算結果を格納してね
+  for(let row = 0; row < lhsB.length; row++){
+    for(let col = 0; col < rhsB[0].length; col++) {
+      let sum = 0;
+      for(let k = 0; k < rhsB.length; k++){
+        sum += lhsB[row][k] * rhsB[k][col];
+      }
+      resultB[row] = sum;
+    }
+  }
+  return resultB;
 }
 
 const TEST_TIMES = 100;
